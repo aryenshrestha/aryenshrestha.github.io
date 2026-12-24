@@ -5,7 +5,11 @@
   abstract toggle.
 
   Expects a dict with: title, pdf, link, authors, venue_line, year,
-  note, note_link, abstract.
+  note, note_link, abstract, coauthors_only.
+
+  With coauthors_only set (working papers and works in progress), the
+  author line reads "with X, Y, and Z", leaving out the site owner, and
+  is dropped entirely for single-authored papers.
 
   The site owner's own name is emphasised in the author list, and
   "year" is shown for entries that have no venue line of their own
@@ -20,7 +24,11 @@
   {{ else }}
     <span class="paper-title-plain">{{ $p.title }}</span>
   {{ end }}
-  {{ if $p.authors }}
+  {{ if $p.coauthors_only }}
+    {{ with complement (slice site.Params.author) $p.authors }}
+  <p class="paper-authors">with {{ delimit . ", " (cond (gt (len .) 2) ", and " " and ") }}</p>
+    {{ end }}
+  {{ else if $p.authors }}
   <p class="paper-authors">
     {{- range $i, $a := $p.authors }}{{ if $i }}, {{ end }}
       {{- if eq $a site.Params.author -}}

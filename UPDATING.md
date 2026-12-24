@@ -31,9 +31,12 @@ All changes auto-deploy within ~2 minutes of pushing to `main`. You can make eve
 
 Two things happen automatically from this entry:
 
-- **Your name is bolded** in the author list wherever it matches the
-  `author` value in `hugo.yaml`. Spell it identically ("Aryen Shrestha")
-  or it won't match.
+- **Your name is handled for you.** Always include it in `authors`.
+  Working papers and works in progress show only your coauthors ("with
+  X, Y, and Z"), or no author line if you are the sole author.
+  Publications and policy writing show the full list with your name in
+  bold. Spell it exactly as the `author` value in `hugo.yaml` ("Aryen
+  Shrestha") or it won't match.
 - **`year` is displayed** for working papers and works in progress. (For
   published papers the year already appears at the end of the venue
   line, so it isn't repeated.) Leave `year: ""` to show nothing.
